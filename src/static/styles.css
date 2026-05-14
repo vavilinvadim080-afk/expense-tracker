@@ -1,0 +1,180 @@
+/* ===== Веб-трекер расходов — базовая стилистика ===== */
+
+* { box-sizing: border-box; }
+
+:root {
+    --bg: #f4f6fb;
+    --panel-bg: #ffffff;
+    --primary: #3457d5;
+    --primary-dark: #1f3cae;
+    --secondary: #6b7280;
+    --accent: #16a34a;
+    --danger: #dc2626;
+    --warning: #f59e0b;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --radius: 12px;
+    --shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.4;
+}
+
+.top-bar {
+    padding: 20px 32px;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    box-shadow: var(--shadow);
+}
+.top-bar h1 { margin: 0; font-size: 22px; }
+.top-bar .subtitle { margin: 4px 0 0; font-size: 14px; opacity: .85; }
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+@media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+}
+
+.panel { display: flex; flex-direction: column; gap: 16px; }
+
+.card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+}
+.card h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ---- KPI ---- */
+.kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.kpi-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column;
+}
+.kpi-label { color: var(--muted); font-size: 13px; }
+.kpi-value { font-size: 22px; font-weight: 700; margin-top: 2px; }
+
+/* ---- Формы ---- */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    margin-bottom: 10px;
+}
+.form-grid .full { grid-column: 1 / -1; }
+.form-grid label {
+    display: flex; flex-direction: column;
+    font-size: 13px; color: var(--muted);
+    gap: 4px;
+}
+input[type=text], input[type=number], input[type=date], input[type=month], input[type=file] {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 14px;
+    color: var(--text);
+    background: #fff;
+}
+input:focus { outline: 2px solid var(--primary); outline-offset: 0; border-color: var(--primary); }
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background .15s;
+}
+button.primary { background: var(--primary); color: #fff; }
+button.primary:hover { background: var(--primary-dark); }
+button.secondary { background: #eef2ff; color: var(--primary-dark); }
+button.secondary:hover { background: #dce5ff; }
+button.danger  { background: transparent; color: var(--danger); padding: 4px 8px; font-size: 13px; }
+button.danger-solid {
+    background: var(--danger); color: #fff;
+    padding: 6px 14px; font-size: 13px; font-weight: 500;
+}
+button.danger-solid:hover { background: #b91c1c; }
+
+.card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px;
+}
+.card-header h2 { margin: 0; }
+
+.status { margin: 8px 0 0; font-size: 13px; min-height: 16px; }
+.status.ok      { color: var(--accent); }
+.status.error   { color: var(--danger); }
+.status.warning { color: var(--warning); }
+
+.hint { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+
+/* ---- Таблица расходов ---- */
+.expenses { width: 100%; border-collapse: collapse; font-size: 13px; }
+.expenses th, .expenses td {
+    text-align: left;
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--border);
+}
+.expenses th { color: var(--muted); font-weight: 500; }
+.expenses tbody tr:hover { background: #f9fafb; }
+
+/* ---- Топ-5 ---- */
+.top-list { padding-left: 22px; font-size: 14px; margin: 0; }
+.top-list li { padding: 4px 0; }
+.top-list .amount { font-weight: 700; }
+
+/* ---- Бюджет vs Факт ---- */
+.budget-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.budget-table th, .budget-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+.budget-table .bar {
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+.budget-table .bar > span {
+    display: block; height: 100%;
+    background: var(--accent);
+}
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.badge.ok        { background: #dcfce7; color: #166534; }
+.badge.warning   { background: #fef3c7; color: #92400e; }
+.badge.exceeded  { background: #fee2e2; color: #991b1b; }
+.badge.no_budget { background: #e5e7eb; color: #374151; }
+
+.muted { color: var(--muted); font-size: 12px; font-weight: 400; }

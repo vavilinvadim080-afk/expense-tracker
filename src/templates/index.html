@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веб-трекер расходов</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+    <!-- Chart.js подключён по CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="top-bar">
+    <h1>Веб-трекер расходов</h1>
+    <p class="subtitle">Учёт и аналитика личных трат</p>
+</header>
+
+<main class="layout">
+
+    <!-- ===== Колонка форм и списка ===== -->
+    <section class="panel">
+
+        <!-- KPI-плашки (общая сумма, средний чек) -->
+        <div class="kpi-row">
+            <div class="kpi-card">
+                <span class="kpi-label">Всего потрачено</span>
+                <span class="kpi-value" id="kpi-total">—</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Средний чек</span>
+                <span class="kpi-value" id="kpi-avg">—</span>
+            </div>
+        </div>
+
+        <!-- Форма добавления расхода -->
+        <form id="expense-form" class="card">
+            <h2>Добавить расход</h2>
+            <div class="form-grid">
+                <label>
+                    Сумма ₽
+                    <input type="number" id="amount" step="0.01" min="0.01" required>
+                </label>
+                <label>
+                    Категория
+                    <input type="text" id="category" list="cat-list" required>
+                    <datalist id="cat-list">
+                        <option value="Продукты">
+                        <option value="Транспорт">
+                        <option value="Кафе">
+                        <option value="Развлечения">
+                        <option value="Коммуналка">
+                        <option value="Одежда">
+                        <option value="Здоровье">
+                        <option value="Подписки">
+                    </datalist>
+                </label>
+                <label class="full">
+                    Описание
+                    <input type="text" id="description" maxlength="120">
+                </label>
+                <label>
+                    Дата
+                    <input type="date" id="date">
+                </label>
+            </div>
+            <button type="submit" class="primary">Добавить</button>
+            <p class="status" id="expense-status"></p>
+        </form>
+
+        <!-- Импорт Excel -->
+        <div class="card">
+            <h2>Импорт из Excel</h2>
+            <p class="hint">
+                Колонки файла: <code>date</code>, <code>amount</code>,
+                <code>category</code>, <code>description</code> (последняя — по желанию).
+            </p>
+            <form id="import-form">
+                <input type="file" id="excel-file" accept=".xlsx,.xls" required>
+                <button type="submit" class="secondary">Загрузить</button>
+            </form>
+            <p class="status" id="import-status"></p>
+        </div>
+
+        <!-- Бюджеты -->
+        <div class="card">
+            <h2>Бюджет по категории</h2>
+            <form id="budget-form" class="form-grid">
+                <label>
+                    Категория
+                    <input type="text" id="b-category" required>
+                </label>
+                <label>
+                    Месяц
+                    <input type="month" id="b-period" required>
+                </label>
+                <label>
+                    Лимит ₽
+                    <input type="number" id="b-limit" step="0.01" min="0.01" required>
+                </label>
+                <button type="submit" class="secondary full">Сохранить</button>
+            </form>
+            <p class="status" id="budget-status"></p>
+        </div>
+
+        <!-- Последние расходы -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Последние расходы</h2>
+                <button type="button" id="clear-all-btn" class="danger-solid">Очистить все</button>
+            </div>
+            <table class="expenses">
+                <thead>
+                    <tr><th>Дата</th><th>Категория</th><th>Сумма</th><th>Описание</th><th></th></tr>
+                </thead>
+                <tbody id="expenses-tbody">
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===== Колонка аналитики ===== -->
+    <section class="panel">
+
+        <div class="card">
+            <h2>Расходы по категориям</h2>
+            <canvas id="chart-categories" height="220"></canvas>
+        </div>
+
+        <div class="card">
+            <h2>Динамика по месяцам</h2>
+            <canvas id="chart-months" height="220"></canvas>
+        </div>
+
+        <div class="card">
+            <h2>Топ-5 самых дорогих трат</h2>
+            <ol id="top-list" class="top-list"></ol>
+        </div>
+
+        <div class="card">
+            <h2>Бюджет vs Факт <span class="muted" id="budget-period"></span></h2>
+            <div id="budget-table-wrap"></div>
+        </div>
+    </section>
+</main>
+
+<script src="{{ url_for('static', path='/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Виртуальное окружение
+.venv/
+env/
+venv/
+
+# Кеши Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE
+.vscode/
+.idea/
+
+# Логи
+*.log
+
+# База, если вдруг локальный файл (например, SQLite)
+*.db
+*.db-journal
+*.sqlite3
+_ignored.*
+
+# Системные файлы
+.DS_Store
+
+# Секреты — содержит SECRET_KEY и пароль БД
+.env
+.env.*
+!.env.example
+
+# pytest
+.pytest_cache/
+pytest-cache-files-*/
